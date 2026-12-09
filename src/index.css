@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@media print {
+  @page {
+    margin: 10mm 10mm;
+    size: auto;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Fixed repeating watermark on every printed page */
+  .print-page-watermark {
+    position: fixed !important;
+    top: 48% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotate(-12deg) !important;
+    width: 82% !important;
+    max-width: 700px !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    display: block !important;
+  }
+
+  /* Ensure sheet content remains clearly above watermark */
+  .sheet-print-content {
+    position: relative !important;
+    z-index: 10 !important;
+  }
+}
